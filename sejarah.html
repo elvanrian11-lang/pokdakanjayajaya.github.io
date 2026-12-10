@@ -21,6 +21,7 @@
       --coral: #ff7a59;
       --sand: #fdf8f0;
       --muted: #64748b;
+      --danger: #d93025;
     }
 
     body {
@@ -117,10 +118,6 @@
       border: 0;
     }
 
-    .embed-form iframe {
-      height: 850px;
-    }
-
     .embed-sheet iframe {
       height: 500px;
     }
@@ -178,6 +175,145 @@
       font-weight: 500;
     }
 
+    /* ===== Formulir Pendaftaran (HTML langsung) ===== */
+    .req-note {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .field label .star {
+      color: var(--danger);
+    }
+
+    .field .hint {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .field .hint a {
+      color: var(--ocean);
+      font-weight: 600;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e2eef2;
+      border-radius: 12px;
+      background: #f4f9fb;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--teal);
+      background: white;
+    }
+
+    .field .error {
+      display: none;
+      margin-top: 0.35rem;
+      color: var(--danger);
+      font-size: 0.8rem;
+    }
+
+    .field.invalid input {
+      border-color: var(--danger);
+    }
+
+    .field.invalid .error {
+      display: block;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      padding: 0.7rem 1.6rem;
+      border: 0;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(20, 184, 166, 0.35);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ocean);
+    }
+
+    .btn-ghost:hover {
+      background: #eef4fa;
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .form-status.ok {
+      display: block;
+      background: #effcf9;
+      color: #0f766e;
+    }
+
+    .form-status.fail {
+      display: block;
+      background: #fdecea;
+      color: var(--danger);
+    }
+
+    .form-status pre {
+      margin-top: 0.5rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.82rem;
+    }
+
     @media (max-width: 768px) {
       body {
         padding: 1rem 0.75rem;
@@ -186,10 +322,6 @@
       .card {
         padding: 1.25rem;
         border-radius: 20px;
-      }
-
-      .embed-form iframe {
-        height: 720px;
       }
 
       .embed-sheet iframe,
@@ -208,11 +340,55 @@
 
     <a class="back-home" href="index.html">&larr; Kembali ke Beranda</a>
 
-    <!-- Google Form -->
+    <!-- Form Sejarah Kelompok (HTML langsung) -->
     <section class="card">
       <h2 class="section-title">Form Sejarah Kelompok</h2>
       <p class="section-desc">Isi formulir berikut untuk menambahkan atau memperbarui data sejarah kelompok.</p>
-      <div class="embed-box embed-form" id="formBox"></div>
+      <p class="req-note">* Menunjukkan pertanyaan yang wajib diisi</p>
+
+      <form id="sejarahForm" novalidate>
+        <div class="field" data-field="token">
+          <label for="token">Token Kelompok <span class="star">*</span></label>
+          <p class="hint">
+            Untuk mengisi token kelompok, pastikan kelompok Anda sudah terdaftar. Token kelompok yang sudah terdaftar dapat dilihat melalui
+            <a href="https://docs.google.com/spreadsheets/d/1ALHmDukKKDGpVCv1eHl7zygKLte4QDIIXDPoDaKcSbc/edit?usp=sharing" target="_blank" rel="noopener">link berikut</a>.
+          </p>
+          <input type="text" id="token" name="token" placeholder="Jawaban Anda" autocomplete="off" />
+          <div class="error">Pertanyaan ini wajib diisi</div>
+        </div>
+
+        <div class="field" data-field="nama_kelompok">
+          <label for="nama_kelompok">Nama Kelompok <span class="star">*</span></label>
+          <input type="text" id="nama_kelompok" name="nama_kelompok" placeholder="Jawaban Anda" autocomplete="off" />
+          <div class="error">Pertanyaan ini wajib diisi</div>
+        </div>
+
+        <div class="field" data-field="ketua">
+          <label for="ketua">Nama Ketua Kelompok <span class="star">*</span></label>
+          <input type="text" id="ketua" name="ketua" placeholder="Jawaban Anda" autocomplete="name" />
+          <div class="error">Pertanyaan ini wajib diisi</div>
+        </div>
+
+        <div class="field" data-field="alamat">
+          <label for="alamat">Alamat <span class="star">*</span></label>
+          <input type="text" id="alamat" name="alamat" placeholder="Jawaban Anda" autocomplete="street-address" />
+          <div class="error">Pertanyaan ini wajib diisi</div>
+        </div>
+
+        <div class="field" data-field="tahun">
+          <label for="tahun">Tahun Berdiri <span class="star">*</span></label>
+          <input type="number" id="tahun" name="tahun" placeholder="Jawaban Anda" min="1900" max="2100" />
+          <div class="error">Masukkan tahun yang valid</div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="submitBtn">Kirim</button>
+          <button type="reset" class="btn btn-ghost">Kosongkan formulir</button>
+        </div>
+
+        <div class="form-status" id="formStatus" role="status"></div>
+      </form>
+
       <a class="open-link hidden" id="formLink" href="#" target="_blank" rel="noopener">Buka formulir di tab baru</a>
     </section>
 
@@ -236,8 +412,10 @@
   <script>
     /* ==========================================================
        ISI LINK DI BAWAH INI
-       - FORM_EMBED   : Google Form > Kirim > <> Sematkan HTML > salin isi src
-                        (berbentuk .../viewform?embedded=true)
+       - FORM_ACTION  : alamat kirim Google Form (berakhiran /formResponse)
+       - ENTRY        : ID tiap pertanyaan (entry.xxxxxxxxx) dari Google Form.
+                        Cara cari: buka form > klik kanan > Lihat sumber halaman
+                        > cari "entry." atau pakai "Dapatkan link isi otomatis".
        - FORM_OPEN    : link biasa form (forms.gle/... atau .../viewform)
        - SHEET_EMBED  : Google Sheets > File > Bagikan > Publikasikan ke web
                         > Sematkan, salin isi src (.../pubhtml?widget=true&headers=false)
@@ -246,13 +424,21 @@
                         salin isi src (.../embed/reporting/...)
        ========================================================== */
     const CONFIG = {
-      FORM_EMBED:   "",
-      FORM_OPEN:    "",
+      FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLScI5yHfQvyamg74i_5L67tBykaaPXSExhOJAxvNBqFAq4W56Q/formResponse",
+      ENTRY: {
+        token:         "",   // contoh: "entry.1234567890"
+        nama_kelompok: "",
+        ketua:         "",
+        alamat:        "",
+        tahun:         ""
+      },
+      FORM_OPEN:    "https://docs.google.com/forms/d/e/1FAIpQLScI5yHfQvyamg74i_5L67tBykaaPXSExhOJAxvNBqFAq4W56Q/viewform",
       SHEET_EMBED:  "",
       SHEET_OPEN:   "",
       LOOKER_EMBED: ""
     };
 
+    /* ---------- Embed Sheets & Looker ---------- */
     function mount(boxId, src, title) {
       const box = document.getElementById(boxId);
       if (!src) {
@@ -274,12 +460,85 @@
       a.classList.remove("hidden");
     }
 
-    mount("formBox", CONFIG.FORM_EMBED, "Formulir Sejarah Kelompok");
     mount("sheetBox", CONFIG.SHEET_EMBED, "Data Sejarah Kelompok");
     mount("lookerBox", CONFIG.LOOKER_EMBED, "Dashboard Sejarah Kelompok");
 
     setLink("formLink", CONFIG.FORM_OPEN);
     setLink("sheetLink", CONFIG.SHEET_OPEN);
+
+    /* ---------- Formulir Sejarah Kelompok ---------- */
+    const form = document.getElementById("sejarahForm");
+    const statusBox = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function showStatus(type, html) {
+      statusBox.className = "form-status " + type;
+      statusBox.innerHTML = html;
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      statusBox.className = "form-status";
+
+      let valid = true;
+      const data = {};
+
+      form.querySelectorAll(".field[data-field]").forEach(function (field) {
+        const input = field.querySelector("input");
+        const value = input.value.trim();
+        let ok = value !== "";
+        if (input.type === "number" && ok) {
+          const n = Number(value);
+          ok = n >= 1900 && n <= 2100;
+        }
+        field.classList.toggle("invalid", !ok);
+        if (!ok) valid = false;
+        data[input.name] = value;
+      });
+
+      if (!valid) return;
+
+      // Jika ID entry belum diisi, tampilkan data saja (mode uji coba)
+      const entriesReady = Object.values(CONFIG.ENTRY).every(Boolean);
+      if (!entriesReady) {
+        showStatus(
+          "ok",
+          "Mode uji coba: data valid tetapi belum dikirim karena ID entry belum diisi di CONFIG." +
+          "<pre>" + JSON.stringify(data, null, 2) + "</pre>"
+        );
+        return;
+      }
+
+      const body = new URLSearchParams();
+      Object.keys(data).forEach(function (key) {
+        body.append(CONFIG.ENTRY[key], data[key]);
+      });
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Mengirim...";
+
+      try {
+        // no-cors: respons Google tidak bisa dibaca, tapi data tetap terkirim
+        await fetch(CONFIG.FORM_ACTION, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString()
+        });
+        showStatus("ok", "Terima kasih! Data sejarah kelompok berhasil dikirim.");
+        form.reset();
+      } catch (err) {
+        showStatus("fail", "Gagal mengirim data. Periksa koneksi internet lalu coba lagi.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Kirim";
+      }
+    });
+
+    form.addEventListener("reset", function () {
+      form.querySelectorAll(".invalid").forEach(function (f) { f.classList.remove("invalid"); });
+      statusBox.className = "form-status";
+    });
   </script>
 </body>
 </html>
